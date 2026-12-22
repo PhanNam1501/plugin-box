@@ -30,14 +30,14 @@ func Run(cfg Config) error {
 	cmd := exec.Command(
 		cfg.ShimPath,
 		"--rootfs", cfg.RootFS,
-		"plugin", cfg.PluginPath,
+		"--plugin", cfg.PluginPath,
 		"--ready-fd", "3",
 		"--go-fd", "4",
 	)
 
 	cmd.Stdout = os.Stdout
-	cmd.Stdin = os.Stdin
-	cmd.ExtraFiles = []*os.File{readyRead, goWrite}
+	cmd.Stderr = os.Stderr
+	cmd.ExtraFiles = []*os.File{readyWrite, goRead}
 
 	if err := cmd.Start(); err != nil {
 		readyWrite.Close()
