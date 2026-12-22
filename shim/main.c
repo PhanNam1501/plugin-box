@@ -21,7 +21,7 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    if (!plugin || ready_fd < 0 | go_fd < 0) {
+    if (!plugin || ready_fd < 0 || go_fd < 0) {
         fprintf(stderr, "[shim] usage: %s --rootfs <dir> --plugin <bin> --ready-fd <fd> --go-fd <fd>\n", argv[0]);
         return 1;
     }
